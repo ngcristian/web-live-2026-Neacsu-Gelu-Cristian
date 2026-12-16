@@ -1,0 +1,126 @@
+:root {
+  --canvas: #f3f5f8;
+  --surface: #fff;
+  --ink: #172033;
+  --accent: #175cd3;
+  --border: #c8d0dc;
+  --space: 1rem;
+  --radius: 0.75rem;
+}
+
+/* TODO: reconstruct the responsive layout described in visual-spec.md. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.site-header,
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--space);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  padding-block: var(--space);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 0.5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  gap: calc(var(--space) * 0.75);
+}
+
+.card-media {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: calc(var(--radius) * 0.65);
+  background-color: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  border: 1px solid var(--border);
+}
+
+.card-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 calc(var(--space) * 2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+}
+
+.card-grid > li {
+  min-width: 0;
+  display: flex;
+}
+
+.card h2,
+.card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.card a {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--accent);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.card a:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+:is(a, button, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
