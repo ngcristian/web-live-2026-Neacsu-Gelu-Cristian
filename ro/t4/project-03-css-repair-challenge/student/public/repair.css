@@ -1,3 +1,19 @@
 @layer repair {
-  /* TODO: add only the targeted cascade and layout repairs described in spec.md. */
+  nav{position:static;height:auto;flex-wrap:wrap;align-items:center;}
+
+  main{display:grid;grid-template-columns:1fr;gap:1rem;padding:1rem;}
+
+  .notice{color:#172033;background:#dce9ff;}
+
+  .cards{display:grid;gap:1rem;}
+
+  .cards article{width:18rem;height:auto;overflow:visible;}
+
+  button{flex:none;}
+
+  button:focus-visible{outline:3px solid #175cd3;outline-offset:2px;}
+
+  @media (min-width:48rem){
+    main{grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);}
+  }
 }
