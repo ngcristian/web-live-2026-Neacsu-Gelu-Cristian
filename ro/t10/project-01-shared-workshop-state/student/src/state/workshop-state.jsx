@@ -1,21 +1,75 @@
-import React from "react";
+import React, { createContext, useContext, useReducer } from "react";
 
-const unavailableState = Object.freeze({ track: "all", savedIds: Object.freeze([]) });
-const unavailableDispatch = () => {};
+const WorkshopStateContext = createContext(null);
+const WorkshopDispatchContext = createContext(null);
 
-export function workshopReducer() {
-  throw new Error("Reducer-ul stării comune a atelierului nu este implementat");
+function createInitialState(initialState = {}) {
+  const track = initialState?.track ?? "all";
+  const savedIds = Array.isArray(initialState?.savedIds)
+    ? [...new Set(initialState.savedIds)]
+    : [];
+
+  return { track, savedIds };
 }
 
-export function WorkshopProvider({ children }) {
-  // Păstrați interfața furnizată executabilă în timpul construirii contractului provider-ului comun.
-  return <>{children}</>;
+export function workshopReducer(state, action) {
+  switch (action?.type) {
+    case "track/selected":
+      return {
+        ...state,
+        track: action.track,
+      };
+    case "session/toggled": {
+      const exists = state.savedIds.includes(action.id);
+      return {
+        ...state,
+        savedIds: exists
+          ? state.savedIds.filter((id) => id !== action.id)
+          : [...state.savedIds, action.id],
+      };
+    }
+    case "saved/cleared":
+      return {
+        ...state,
+        savedIds: [],
+      };
+    default:
+      throw new Error("Acțiune neacceptată a atelierului");
+  }
+}
+
+export function WorkshopProvider({ initialState, children }) {
+  const [state, dispatch] = useReducer(
+    workshopReducer,
+    initialState,
+    createInitialState
+  );
+
+  return (
+    <WorkshopStateContext.Provider value={state}>
+      <WorkshopDispatchContext.Provider value={dispatch}>
+        {children}
+      </WorkshopDispatchContext.Provider>
+    </WorkshopStateContext.Provider>
+  );
 }
 
 export function useWorkshopState() {
-  return unavailableState;
+  const state = useContext(WorkshopStateContext);
+  if (state === null) {
+    throw new Error(
+      "useWorkshopState trebuie folosit în interiorul WorkshopProvider"
+    );
+  }
+  return state;
 }
 
 export function useWorkshopDispatch() {
-  return unavailableDispatch;
+  const dispatch = useContext(WorkshopDispatchContext);
+  if (dispatch === null) {
+    throw new Error(
+      "useWorkshopDispatch trebuie folosit în interiorul WorkshopProvider"
+    );
+  }
+  return dispatch;
 }
